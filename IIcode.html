@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Нейросети для написания кода — сводная таблица (декабрь 2026)</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --panel: #171a21;
+    --border: #2a2f3a;
+    --text: #e6e8ee;
+    --muted: #9aa3b2;
+    --accent: #6ea8fe;
+    --accent-hover: #8bb9ff;
+    --row-hover: #1e232c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 32px 20px 60px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1500px; margin: 0 auto; }
+  h1 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin: 0 0 6px;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin: 0 0 24px;
+  }
+  .table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--panel);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1200px;
+    font-size: 0.88rem;
+  }
+  thead th {
+    position: sticky;
+    top: 0;
+    background: #1c2029;
+    color: var(--text);
+    text-align: left;
+    padding: 12px 14px;
+    font-weight: 600;
+    font-size: 0.82rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  tbody td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: var(--row-hover); }
+  td.name { white-space: nowrap; font-weight: 600; }
+  td.name a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  td.name a:hover { color: var(--accent-hover); text-decoration: underline; }
+  td.url { white-space: nowrap; }
+  td.url a {
+    color: var(--muted);
+    text-decoration: none;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.8rem;
+  }
+  td.url a:hover { color: var(--accent); text-decoration: underline; }
+  .badge-free {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(110, 168, 254, 0.15);
+    color: var(--accent);
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .note {
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  @media (max-width: 640px) {
+    body { padding: 20px 12px 40px; }
+    h1 { font-size: 1.3rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Нейросети для написания кода — сводная таблица</h1>
+  <p class="subtitle">По состоянию на декабрь 2026 года. Названия инструментов и адреса сайтов кликабельны.</p>
+
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Инструмент / модель</th>
+          <th>Сайт</th>
+          <th>Тип</th>
+          <th>Плюсы</th>
+          <th>Минусы</th>
+          <th>Для каких проектов подходит</th>
+          <th>Бесплатная версия</th>
+          <th>Стоимость платных версий</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="name"><a href="https://claude.ai" target="_blank" rel="noopener">Claude (Opus/Sonnet)</a></td>
+          <td class="url"><a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a></td>
+          <td>Универсальная модель + агент Claude Code</td>
+          <td>Лидер в SWE-bench Verified, отлично пишет документацию и новые фичи</td>
+          <td>Дорогой API; агент требует настройки; ограниченный бесплатный доступ</td>
+          <td>Сложные репозитории, документация, фичи с нуля, рефакторинг</td>
+          <td>Есть ограниченный бесплатный чат</td>
+          <td>Opus 5: $5/$25 за 1M токенов; Sonnet 5: $2/$10</td>
+        </tr>
+        <tr>
+          <td class="name"><a href="https://chatgpt.com" target="_blank" rel="noopener">GPT (Codex / GPT-5.x)</a></td>
+          <td class="url"><a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com</a></td>
+          <td>Универсальная модель + агент Codex</td>
+          <td>Стабильно высокое принятие PR, сильный бэкенд при конкретных требованиях</td>
+          <td>Дороже конкурентов за сопоставимое качество</td>
+          <td>Бэкенд-разработка, задачи с чёткими спецификациями</td>
+          <td>ChatGPT free (ограниченно)</td>
+          <td>API от $1.75/$14 за 1M токенов</td>
+        </tr>
+        <tr>
+          <td class="name"><a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini (4 Neon / Pro)</a></td>
+          <td class="url"><a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a></td>
+          <td>Универсальная модель</td>
+          <td>Лучший агентный кодинг по CursorBench, миллионный контекст, дешёвый кэш</td>
+          <td>Может быть менее надёжен в security-аспектах</td>
+          <td>Большие кодовые базы, мультифайловый рефакторинг</td>
+          <td>Gemini free (ограниченно)</td>
+          <td>API $3/$15 за 1M токенов; кэш $0.15</td>
+        </tr>
+        <tr>
+          <td class="name"><a href="https://deepseek.com" target="_blank" rel="noopener">DeepSeek (V4 Pro / Flash)</a></td>
+          <td class="url"><a href="https://deepseek.com" target="_blank" rel="noopener">deepseek.com</a></td>
+          <td>Открытая модель (MoE)</td>
+          <td><strong>Бесплатное self-hosted развёртывание</strong>; очень дёшево в API</td>
+          <td>Требует инфраструктуры для локального запуска; качество может уступать топам в сложных агентных задачах</td>
+          <td>On-premise разработка, проекты с требованиями к приватности, бюджетные пайплайны</td>
+          <td><span class="badge-free">Да (open weights)</span></td>
+          <td>API Flash: $0.14/$0.28; Pro: $1.32/$3.96</td>
+        </tr>
+        <tr>
+          <td class="name"><a href="https://qwen.ai" target="_blank" rel="noopener">Qwen (Qwen3.x Coder/Max)</a></td>
+          <td class="url"><a href="https://qwen.ai" target="_blank" rel="noopener">qwen.ai</a></td>
+          <td>Открытая модель</td>
+          <td>Открытые веса (Apache-2.0), сильные бенчмарки</td>
+          <td>Требует GPU для локального запуска; экосистема инструментов меньше</td>
+          <td>Локальная разработка, кастомизация, исследовательские проекты</td>
+          <td><span class="badge-free">Да (open weights)</span></td>
+          <td>API у провайдеров (Alibaba) — цены варьируются</td>
+        </tr>
+        <tr>
+          <td class="name"><a href="https://www.moonshot.cn" target="_blank" rel="noopener">Kimi (K2.6)</a></td>
+          <td class="url"><a href="https://www.moonshot.cn" target="_blank" rel="noopener">moonshot.cn</a></td>
+          <td>Открытая модель</td>
+          <td>SWE-bench 80.2%, открытые веса, длинный контекст</td>
+          <td>Меньше готовых интеграций с IDE</td>
+          <td>Агентные задачи, длинные контексты, self-hosted</td>
+          <td><span class="badge-free">Да (open weights)</span></td>
+          <td>Зависит от провайдера</td>
+        </tr>
+        <tr>
+          <td class="name"><a href="https://www.zhipuai.cn" target="_blank" rel="noopener">GLM (GLM-5.x)</a></td>
+          <td class="url"><a href="https://www.zhipuai.cn" target="_blank" rel="noopener">zhipuai.cn</a></td>
+          <td>Открытая модель</td>
+          <td>SWE-bench Pro 60.6%, открытые веса, 1M контекст</td>
+          <td>Уступает топовым проприетарным моделям в сложности</td>
+          <td>Бюджетные агентные пайплайны, локальный запуск, длинные задачи</td>
+          <td><span class="badge-free">Да (open weights)</span></td>
+          <td>Зависит от провайдера; есть GLM Coding Plan</td>
+        </tr>
+        <tr>
+          <td class="name"><a href="https://github.com/features/copilot" target="_blank" rel="noopener">GitHub Copilot</a></td>
+          <td class="url"><a href="https://github.com/features/copilot" target="_blank" rel="noopener">github.com/features/copilot</a></td>
+          <td>IDE-ассистент (плагин)</td>
+          <td>Широкое распространение, автодополнение, чат; интеграция с множеством IDE</td>
+          <td>Меньше автономности, чем у агентов; больше ревью на PR</td>
+          <td>Повседневное кодирование, автодополнение, boilerplate</td>
+          <td>Ограниченный бесплатный tier</td>
+          <td>От $10/мес (Individual)</td>
+        </tr>
+        <tr>
+          <td class="name"><a href="https://cursor.com" target="_blank" rel="noopener">Cursor</a></td>
+          <td class="url"><a href="https://cursor.com" target="_blank" rel="noopener">cursor.com</a></td>
+          <td>IDE-ассистент (нативный)</td>
+          <td>Лидер в fix-задачах; быстрая генерация</td>
+          <td>Склонен жертвовать корректностью ради скорости; ошибки в тестах</td>
+          <td>Быстрое исправление багов, прототипирование, веб-разработка</td>
+          <td>Ограниченный free tier</td>
+          <td>От $20/мес (Pro)</td>
+        </tr>
+        <tr>
+          <td class="name"><a href="https://windsurf.com" target="_blank" rel="noopener">Windsurf</a></td>
+          <td class="url"><a href="https://windsurf.com" target="_blank" rel="noopener">windsurf.com</a></td>
+          <td>IDE-ассистент (нативный)</td>
+          <td>Более вдумчивый подход, меньше итераций исправлений; хорош для полных веб-приложений</td>
+          <td>Медленнее Cursor; меньше сообщество</td>
+          <td>Полноценные веб-приложения, CRUD, аутентификация</td>
+          <td>Ограниченный free tier</td>
+          <td>От $15/мес</td>
+        </tr>
+        <tr>
+          <td class="name"><a href="https://devin.ai" target="_blank" rel="noopener">Devin</a></td>
+          <td class="url"><a href="https://devin.ai" target="_blank" rel="noopener">devin.ai</a></td>
+          <td>Автономный агент</td>
+          <td>Единственный с устойчивым ростом принятия PR; автономное выполнение задач</td>
+          <td>Дорогой; ограниченный доступ; требует чётких задач</td>
+          <td>Автономные задачи, делегирование рутины, документация</td>
+          <td>Нет</td>
+          <td>По запросу (enterprise)</td>
+        </tr>
+        <tr>
+          <td class="name"><a href="https://openhands.dev" target="_blank" rel="noopener">OpenHands</a></td>
+          <td class="url"><a href="https://openhands.dev" target="_blank" rel="noopener">openhands.dev</a></td>
+          <td>Автономный агент (open source)</td>
+          <td><strong>Бесплатный open-source агент</strong>; может планировать, выполнять команды, исправлять</td>
+          <td>Требует настройки и ресурсов; качество зависит от выбранной модели</td>
+          <td>Исследования, кастомные агентные пайплайны, self-hosted</td>
+          <td><span class="badge-free">Да (open source)</span></td>
+          <td>Бесплатно (своя инфраструктура); есть Cloud</td>
+        </tr>
+        <tr>
+          <td class="name"><a href="https://microsoft.ai" target="_blank" rel="noopener">Microsoft MAI Code 2</a></td>
+          <td class="url"><a href="https://microsoft.ai" target="_blank" rel="noopener">microsoft.ai</a></td>
+          <td>Специализированная модель</td>
+          <td>96% производительности Opus 5.5 при 5% стоимости; 98% GPT-6.1 при 40% стоимости</td>
+          <td>Не для фундаментальных исследований и очень длинных автономных задач</td>
+          <td>Корпоративная разработка, бюджетные задачи, GitHub Copilot</td>
+          <td>Доступно в GitHub Copilot</td>
+          <td>Через GitHub Copilot / Microsoft Foundry</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="note">
+    Примечание: для open-source моделей (DeepSeek, Qwen, Kimi, GLM) веса также доступны на Hugging Face и GitHub.
+    Цены и условия могут меняться — проверяйте актуальную информацию на официальных страницах.
+  </p>
+</div>
+</body>
+</html>
